@@ -1,0 +1,42 @@
+### Updates to VCFv4.2 / VCFv4.3
+
+**Proposed**
+
+* Specify explicitly what character encoding is valid. Originally ASCII was intended for VCF. See also [this thread](http://sourceforge.net/p/vcftools/mailman/message/30082976/).
+
+* Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/). The most discussed was the percent-encoding, one of the suggested formulations was:
+> Values in the INFO field would be encoded in a manner analogous to RFC 3986, with reserved
+> characters being ',', ';', '=', tab and space.
+
+* Refine the VCF format using a formal grammar, see also [issue 28](https://github.com/samtools/hts-specs/issues/28) and [this post](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/537C149B.2020600%40wehi.edu.au/#msg32362662).
+
+**Accepted**
+
+* Add a new reserved tag "CNP" analogous to "GP". The [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/532C4BB9.108%40broadinstitute.org/) raised a question about the use of phred-scaled probabilities: "GP" is phred-scaled but it was suggested that unscaled probabilities should be used with "CNP". The original text of the proposal is:
+> CNP (analogous to GP): Phred-scaled copy number posterior probabilities (and otherwise defined 
+> precisely as the CNL field); intended to store imputed genotype probabilities (Floats).
+
+* In order for VCF and BCF to have the same expressive power, state explicitly that Integers and Floats are 32-bit numbers. See the [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/E4C13A07-F1CE-41D8-832D-CE1FDDC9DF01%40sanger.ac.uk/) and a [summary](https://github.com/samtools/hts-specs/wiki/floats-vs-doubles-in-VCF-BCF).
+
+
+### Updates to BCFv2.1 / BCFv2.2
+
+**Accepted**
+
+* Silent IDX header tag, see the original proposal [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52A71980.1070309%40sanger.ac.uk/). The text of the proposed addition to 
+section 6.2.1 is:
+> Defined this way, the dictionary of strings depends on the order and the presence
+> of all preceding header lines. If an existing tag needs to be removed from a BCF,
+> also all consequent tags throughout the whole BCF would have to be recoded.
+> In order to avoid this costly operation, a new IDX field can be used to explicitly 
+> define the position which is dropped on BCF-to-VCF conversion. If not present, the implicit
+> relative position is assumed. 
+
+* Allow missing values in variable-length vectors and variable-length FORMAT fields by recognizing a special end-of-vector byte, see the original proposal [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/1385483523.1489.76.camel%40mylap.myhome/). The text of the proposed addition
+to section 6.3.3 is:
+> For integer types, the values 0x80, 0x8000, 0x80000000 are interpreted
+> as missing values and 0x81, 0x8001, 0x80000001 as end-of-vector
+> indicators.  Similarly for floats, the value of 0x7F800001 is
+> interpreted as a missing value and 0x7F800002 as the end-of-vector
+> indicator. Note that the end-of-vector byte is not part of the vector itself.
+
