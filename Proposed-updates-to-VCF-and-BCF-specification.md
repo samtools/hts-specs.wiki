@@ -4,6 +4,8 @@
 
 * Specify explicitly what character encoding is valid. Originally ASCII was intended for VCF. See also [this thread](http://sourceforge.net/p/vcftools/mailman/message/30082976/).
 
+* Explicitly define the range of allowable characters for all fields. Many fields are defined according to the characters which are not allowed without explicitly stating the range of allowed characters. This results in some fields being extremely difficult the implement in a compliant manner. For example, C/C++ programs will be unable to use standard string handling libraries due to ASCII character 0 being a valid character for most fields.
+
 * Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/). The most discussed was the percent-encoding, one of the suggested formulations was:
 > Values in the INFO field would be encoded in a manner analogous to RFC 3986, with reserved
 > characters being ',', ';', '=', tab and space.
