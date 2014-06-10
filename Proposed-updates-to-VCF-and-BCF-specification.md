@@ -6,10 +6,6 @@
 
 * Explicitly define the range of allowable characters for all fields. Many fields are defined according to the characters which are not allowed without explicitly stating the range of allowed characters. This results in some fields being extremely difficult the implement in a compliant manner. For example, C/C++ programs will be unable to use standard string handling libraries due to ASCII character 0 being a valid character for most fields.
 
-* Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/). The most discussed was the percent-encoding, one of the suggested formulations was:
-> Values in the INFO field would be encoded in a manner analogous to RFC 3986, with reserved
-> characters being ',', ';', '=', tab and space.
-
 * Refine the VCF format using a formal grammar, see also [issue 28](https://github.com/samtools/hts-specs/issues/28) and [this post](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/537C149B.2020600%40wehi.edu.au/#msg32362662).
 
 **Accepted**
@@ -21,6 +17,13 @@
 * In order for VCF and BCF to have the same expressive power, state explicitly that Integers and Floats are 32-bit numbers. See the [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/E4C13A07-F1CE-41D8-832D-CE1FDDC9DF01%40sanger.ac.uk/) and a [summary](https://github.com/samtools/hts-specs/wiki/floats-vs-doubles-in-VCF-BCF).
 
 * State explicitly that zero length strings are not allowed, this includes the CHROM and ID column, INFO IDs, FILTER IDs and FORMAT IDs. Meta-information lines can be in any order, with the exception of ##fileformat which must come first. State explicitly that INFO, FILTER and FORMAT IDs must be unique within that type.
+
+* Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/). The proposed text is:
+> Characters with special meaning (e.g. ';' in INFO, ':' in FORMAT) can be encoded using URL encoding
+
+* Character encoding:
+> Characters outside the range of 7-bit ASCII are interpreted as UTF-8. Strings with invalid UTF-8 
+> byte sequence are considered invalid.
 
 ### Updates to BCFv2.1 / BCFv2.2
 
