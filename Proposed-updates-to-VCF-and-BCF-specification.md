@@ -14,12 +14,13 @@
 
 **Accepted**
 
-* Add a new reserved tag "CNP" analogous to "GP". The [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/532C4BB9.108%40broadinstitute.org/) raised a question about the use of phred-scaled probabilities: "GP" is phred-scaled but it was suggested that unscaled probabilities should be used with "CNP". The original text of the proposal is:
-> CNP (analogous to GP): Phred-scaled copy number posterior probabilities (and otherwise defined 
+* Add a new reserved tag "CNP" analogous to "GP". The [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/532C4BB9.108%40broadinstitute.org/) raised a question about the use of phred-scaled probabilities: "GP" is phred-scaled but it was suggested that unscaled probabilities should be used with "CNP". It was proposed that both CNP and GP use 0 to 1 encoding, which is a change from previous phred-scaled GP. The proposed text:
+> CNP (analogous to GP): 0 to 1-scaled copy number posterior probabilities (and otherwise defined 
 > precisely as the CNL field); intended to store imputed genotype probabilities (Floats).
 
 * In order for VCF and BCF to have the same expressive power, state explicitly that Integers and Floats are 32-bit numbers. See the [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/E4C13A07-F1CE-41D8-832D-CE1FDDC9DF01%40sanger.ac.uk/) and a [summary](https://github.com/samtools/hts-specs/wiki/floats-vs-doubles-in-VCF-BCF).
 
+* State explicitly that zero length strings are not allowed, this includes the CHROM and ID column, INFO IDs, FILTER IDs and FORMAT IDs. Meta-information lines can be in any order, with the exception of ##fileformat which must come first. State explicitly that INFO, FILTER and FORMAT IDs must be unique within that type.
 
 ### Updates to BCFv2.1 / BCFv2.2
 
