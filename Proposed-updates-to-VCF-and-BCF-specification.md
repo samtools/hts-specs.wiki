@@ -2,6 +2,11 @@
 
 **Proposed**
 
+* Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/) and [here](sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/99FA122F-E019-4F9F-BEFC-C13677127288%40sanger.ac.uk/). The proposed text is:
+> Characters with special meaning (e.g. ';' in INFO, ':' in FORMAT, and '%' in both) can be encoded using URL encoding
+
+* Character encoding is declared by the `##encoding=charset` header line. The default encoding is iso-8859-2.
+
 * The ##SAMPLE field can contain optional DOI URL for the source data file. An alternative proposal is to declare a new field DOIs.
 >  ##SAMPLE=\<ID=sample,Genomes=G1_ID;G2_ID; ...;GK_ID,Mixture=N1;N2; ...;NK,Description=S1;S2; ...;SK,DOI=url\>
 >  ##DOIs=\<sample=url\>
@@ -20,12 +25,7 @@
 
 * State explicitly that zero length strings are not allowed, this includes the CHROM and ID column, INFO IDs, FILTER IDs and FORMAT IDs. Meta-information lines can be in any order, with the exception of ##fileformat which must come first. State explicitly that INFO, FILTER and FORMAT IDs must be unique within that type.
 
-* Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/). The proposed text is:
-> Characters with special meaning (e.g. ';' in INFO, ':' in FORMAT) can be encoded using URL encoding
 
-* Character encoding:
-> Characters outside the range of 7-bit ASCII are interpreted as UTF-8. Strings with invalid UTF-8 
-> byte sequence are considered invalid.
 
 ### Updates to BCFv2.1 / BCFv2.2
 
