@@ -8,7 +8,7 @@
 * Character encoding is declared by the `##encoding=charset` header line. The default encoding is iso-8859-2.
 
 * The ##SAMPLE field can contain optional DOI URL for the source data file. An alternative proposal is to declare a new field DOIs.
->  ##SAMPLE=\<ID=sample,Genomes=G1_ID;G2_ID; ...;GK_ID,Mixture=N1;N2; ...;NK,Description=S1;S2; ...;SK,DOI=url\>
+>  ##SAMPLE=\<ID=sample,Genomes=G1_ID;G2_ID; ...;GK_ID,Mixture=N1;N2; ...;NK,Description=S1;S2;...;SK,DOI=url> .
 >  ##DOIs=\<sample=url\>
 
 * Explicitly define the range of allowable characters for all fields. Many fields are defined according to the characters which are not allowed without explicitly stating the range of allowed characters. This results in some fields being extremely difficult the implement in a compliant manner. For example, C/C++ programs will be unable to use standard string handling libraries due to ASCII character 0 being a valid character for most fields.
