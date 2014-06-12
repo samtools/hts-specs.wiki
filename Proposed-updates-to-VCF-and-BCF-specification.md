@@ -2,6 +2,8 @@
 
 **Proposed**
 
+* INFO and FORMAT tag names must match the regular expression `^[0-9A-Za-z_]+$`
+
 * Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/99FA122F-E019-4F9F-BEFC-C13677127288%40sanger.ac.uk/). The proposed text is:
 > Characters with special meaning (e.g. ';' in INFO, ':' in FORMAT, and '%' in both) can be encoded using URL encoding
 
