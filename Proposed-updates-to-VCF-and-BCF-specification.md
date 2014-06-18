@@ -7,7 +7,7 @@
 * Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/99FA122F-E019-4F9F-BEFC-C13677127288%40sanger.ac.uk/). The proposed text is:
 > Characters with special meaning (e.g. ';' in INFO, ':' in FORMAT, and '%' in both) can be encoded using URL encoding
 
-* Character encoding is declared by the `##fileencoding=charset` header line. The default encoding is UTF-8 (see [proposal](http://sourceforge.net/p/vcftools/mailman/message/31356634/)).
+* Character encoding is declared by the `##fileencoding=charset` header line. Only encodings that are a superset of US-ASCII are allowed, the default encoding is UTF-8 (see [proposal](http://sourceforge.net/p/vcftools/mailman/message/31356634/)).
 
 * The ##SAMPLE field can contain optional DOI URL for the source data file: 
 
