@@ -23,8 +23,27 @@ An alternative proposal is to declare a new field DOIs:
 **Accepted**
 
 * Add a new reserved tag "CNP" analogous to "GP". The [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/532C4BB9.108%40broadinstitute.org/) raised a question about the use of phred-scaled probabilities: "GP" is phred-scaled but it was suggested that unscaled probabilities should be used with "CNP". It was proposed that both CNP and GP use 0 to 1 encoding, which is a change from previous phred-scaled GP. The proposed text:
+> GP: Genotype posterior probabilities in the range 0 to 1 using the same ordering as the GL field; 
+> one use can be to store imputed genotype probabilities (Float)
+> 
 > CNP (analogous to GP): 0 to 1-scaled copy number posterior probabilities (and otherwise defined 
-> precisely as the CNL field); intended to store imputed genotype probabilities (Floats).
+> precisely as the CNL field); intended to store imputed genotype probabilities (Float).
+>
+> In general, the genotype tags use the following conventions:
+>
+> - The "L" suffix means "likelihood" as log-likelihood in the sampling distribution, 
+> log10 Pr(Data | Model). Likelihoods are represented as log10 scale, so has to be negative 
+> (e.g. GL, CNL). The likelihood can be also represented in some cases as phred-scale 
+> in a separate tag (e.g. PL).
+>
+> - The "P" suffix means "probability" as linear-scale probability in the posterior distribution,
+> which is Pr(Model | Data). Examples are GP, CNP.
+>
+> - The "Q" suffix means "quality" as log-complementary-phred-scale posterior probability, which 
+> is -10 * log10 Pr(Data | Model) where the model is the most likely genotype that appears in the
+> GT field. Examples are GQ, CNQ.  The fixed site-level QUAL field follows the same convention
+> (represented as a phred-scaled number).
+
 
 * In order for VCF and BCF to have the same expressive power, state explicitly that Integers and Floats are 32-bit numbers. See the [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/E4C13A07-F1CE-41D8-832D-CE1FDDC9DF01%40sanger.ac.uk/) and a [summary](https://github.com/samtools/hts-specs/wiki/floats-vs-doubles-in-VCF-BCF).
 
