@@ -2,6 +2,8 @@
 
 **Proposed**
 
+* VCF compliant implementation must support LF (aka "\n") and CR+LF (aka "\r\n") newline conventions. (See [discussion](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/5388C65D.4020907%40broadinstitute.org/#msg32399789).)
+
 * INFO and FORMAT tag names must match the regular expression `^[0-9A-Za-z_]+$`
 
 * Allow space characters in INFO column and provide a way to escape reserved characters. See the original proposal followed by a long discussion [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/50B24D52.8000401%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/52136820.3050204%40broadinstitute.org/) and [here](http://sourceforge.net/p/vcftools/mailman/vcftools-spec/thread/99FA122F-E019-4F9F-BEFC-C13677127288%40sanger.ac.uk/). The proposed text is:
