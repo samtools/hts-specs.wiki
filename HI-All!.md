@@ -1,0 +1,1 @@
+Happy Friday, totally new too this and also disabled and takes me a bit longer to type. I will read how everything works and going forward do much better. Thanks and have a great weekend! :)
